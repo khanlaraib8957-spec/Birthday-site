@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Bestie 🎉</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  text-align:center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color:#333;
+  overflow-x:hidden;
+  position:relative;
+  height:100vh;
+}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  top:-20px;
+  border-radius:50%;
+  opacity:0.9;
+  animation: fall linear infinite, sway ease-in-out infinite;
+}
+
+@keyframes fall{
+  0%{
+    transform: translateY(-20px) rotate(0deg);
+    opacity:1;
+  }
+  100%{
+    transform: translateY(110vh) rotate(360deg);
+    opacity:0.8;
+  }
+}
+
+@keyframes sway{
+  0%{margin-left:0;}
+  50%{margin-left:20px;}
+  100%{margin-left:0;}
+}
+
+.slide{display:none;width:100%;height:100vh;}
+.slide.active{display:flex;flex-direction:column;justify-content:center;align-items:center;}
+
+h1{
+  color:#dd2476;
+  font-size:28px;
+}
+
+.emoji-line{
+  font-size:32px;
+  margin-top:10px;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#dd2476;
+  color:white;
+  margin:20px;
+  cursor:pointer;
+}
+
+.slider{
+  max-width:300px;
+  margin:auto;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+.slides{display:flex;animation:slide 9s infinite;}
+.slides img{width:100%;}
+
+@keyframes slide{
+  0%{transform:translateX(0);}
+  33%{transform:translateX(-100%);}
+  66%{transform:translateX(-200%);}
+}
+
+.envelope{
+  font-size:80px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONTINUOUS CONFETTI SCRIPT -->
+<script>
+const colors = ["#ff512f","#dd2476","#ff9a9e","#f6b73c","#ffffff"];
+
+for(let i=0;i<60;i++){
+  let conf = document.createElement("div");
+  conf.className = "confetti";
+
+  let size = 6 + Math.random()*8;
+  conf.style.width = size + "px";
+  conf.style.height = size + "px";
+  conf.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+  conf.style.left = Math.random()*100 + "%";
+
+  let fallTime = 5 + Math.random()*5;
+  let delay = Math.random()*5;
+
+  conf.style.animationDuration = fallTime + "s, " + (2 + Math.random()*2) + "s";
+  conf.style.animationDelay = delay + "s";
+
+  document.body.appendChild(conf);
+}
+</script>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+  <h1>Happy Birthday Bestie</h1>
+  <div class="emoji-line">🎂🎈🥳🎁</div>
+  <button onclick="nextSlide(2)">Next</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+  <button id="playBtn" onclick="playVideo()">▶ Play Video</button>
+
+  <div id="videoBox" style="display:none;margin-top:20px;">
+    <iframe
+      id="driveVideo"
+      src="https://drive.google.com/file/d/14nMYKBJoI2wv-rnGJPKmUl-mokJlDo9I/preview"
+      width="90%"
+      height="220"
+      allow="autoplay"
+      style="border-radius:20px; box-shadow:0 0 20px white;">
+    </iframe>
+
+    <button id="videoNext" style="display:none" onclick="nextSlide(3)">
+      Next Slide
+    </button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+  <div class="slider">
+    <div class="slides">
+      <img src="https://uploads.onecompiler.io/449edxpxp/449gqpn6w/img1.jpg">
+      <img src="https://uploads.onecompiler.io/449edxpxp/449gqpn6w/img3.jpg">
+      <img src="https://uploads.onecompiler.io/449edxpxp/449gqpn6w/img5.jpg">
+    </div>
+  </div>
+  <button onclick="nextSlide(4)">📩 Open Envelope</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+  <button onclick="showEnvelope()">💌 Open Msg</button>
+  <div id="envelopeBox" style="display:none">
+    <div class="envelope" onclick="openMsg()">✉️</div>
+    <p>Click on Envelope</p>
+  </div>
+
+  <p id="finalMsg" style="display:none;max-width:350px;margin:auto;">
+    Happy Birthday to my beautiful best friend 🎉💖
+You’re not just my friend, you’re my family, my safe place, and my biggest blessing. Thank you for always standing by me. May your life be filled with happiness, love, and everything you dream of 🌸✨ You are not just my best friend, you are my happiness and my biggest blessing 💖  
+  </p>
+</div>
+
+<script>
+function nextSlide(n){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  document.getElementById('slide'+n).classList.add('active');
+}
+function playVideo(){
+  document.getElementById("playBtn").style.display="none";
+  document.getElementById("videoBox").style.display="block";
+  document.getElementById("videoNext").style.display="inline-block";
+}
+function showEnvelope(){
+  document.getElementById("envelopeBox").style.display="block";
+}
+function openMsg(){
+  document.getElementById("envelopeBox").style.display="none";
+  document.getElementById("finalMsg").style.display="block";
+}
+</script>
+
+</body>
+</html>
